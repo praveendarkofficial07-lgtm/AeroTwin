@@ -1,0 +1,6 @@
+# Core scientific & PINN dependencies (add versions as needed)
+numpy
+scipy
+torch
+matplotlib
+jupyter
