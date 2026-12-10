@@ -1,0 +1,21 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Environment variables
+.env
+
+# Mac
+.DS_Store
+
+# Node
+node_modules/
+dist/
+
+# Temporary files
+*.log
