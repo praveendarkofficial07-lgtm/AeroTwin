@@ -2,7 +2,13 @@ import torch
 import matplotlib.pyplot as plt
 
 from models.pinn import PINN
-from physics.heat import exact_solution, heat_residual
+from physics.heat import (
+    exact_solution,
+    heat_residual,
+    sample_boundary,
+    sample_initial,
+    sample_interior,
+)
 
 SPATIAL_DIM = 3  # try 1 first, then 3
 ALPHA = 0.1
@@ -19,14 +25,6 @@ device = (
 )
 
 
-def sample_boundary(n, dim):
-    pts = torch.rand(n, dim + 1, device=device)
-    axis = torch.randint(0, dim, (n,), device=device)
-    side = torch.randint(0, 2, (n,), device=device).float()
-    pts[torch.arange(n, device=device), axis] = side
-    return pts
-
-
 def main():
     dim = SPATIAL_DIM
     model = PINN(in_dim=dim + 1).to(device)
@@ -35,10 +33,9 @@ def main():
     history = []
 
     for epoch in range(EPOCHS + 1):
-        pts_f = torch.rand(N_F, dim + 1, device=device)
-        pts_i = torch.rand(N_IC, dim + 1, device=device)
-        pts_i[:, -1] = 0.0
-        pts_b = sample_boundary(N_BC, dim)
+        pts_f = sample_interior(N_F, dim, device)
+        pts_i = sample_initial(N_IC, dim, device)
+        pts_b = sample_boundary(N_BC, dim, device)
 
         loss_pde = heat_residual(model, pts_f, ALPHA).pow(2).mean()
         loss_ic = (model(pts_i) - exact_solution(pts_i, ALPHA)).pow(2).mean()
