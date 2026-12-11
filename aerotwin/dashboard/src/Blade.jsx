@@ -1,4 +1,3 @@
-cat > dashboard / src / Blade.jsx << 'EOF'
 import { useMemo } from "react";
 import * as THREE from "three";
 import { buildBladeGeometry } from "./bladeGeometry";
@@ -12,4 +11,3 @@ export default function Blade() {
         </mesh>
     );
 }
-EOF

@@ -1,4 +1,3 @@
-cat > dashboard / src / bladeGeometry.js << 'EOF'
 import * as THREE from "three";
 
 export const SPAN = 4;
@@ -72,4 +71,3 @@ export function buildBladeGeometry(temperatureFn = fakeTemperature) {
     g.computeVertexNormals();
     return g;
 }
-EOF
