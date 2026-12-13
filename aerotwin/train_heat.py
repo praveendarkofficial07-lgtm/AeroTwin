@@ -1,3 +1,4 @@
+import csv
 import torch
 import matplotlib.pyplot as plt
 
@@ -56,7 +57,12 @@ def main():
                 f"{epoch:5d} | loss {loss.item():.2e} | PDE {loss_pde.item():.2e} | err {err:.2e}"
             )
 
-    torch.save(model.state_dict(), f"models/pinn_{dim}d.pt")
+        torch.save(model.state_dict(), f"models/pinn_{dim}d.pt")
+
+    with open(f"docs/training_history_{dim}d.csv", "w", newline="") as f:
+        writer = csv.writer(f)
+        writer.writerow(["epoch", "loss", "pde", "mean_abs_err"])
+        writer.writerows(history)
 
     ep, tot, pde, err = zip(*history)
     plt.figure(figsize=(6, 4))
