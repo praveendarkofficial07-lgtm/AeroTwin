@@ -4,6 +4,8 @@ Interactive 3D viewer for the AeroTwin turbine blade digital twin. It renders a
 procedurally generated blade and colours it by temperature. The colours are a
 placeholder field for now; later weeks replace them with PINN predictions.
 
+![AeroTwin viewer](../docs/viewer.png)
+
 
 ## Run it
 
