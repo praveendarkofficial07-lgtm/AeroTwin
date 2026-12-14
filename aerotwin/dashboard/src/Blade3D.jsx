@@ -42,6 +42,7 @@ export default function Blade3D() {
                 <directionalLight position={[5, 5, 5]} intensity={1.2} />
                 <directionalLight position={[-5, -2, -3]} intensity={0.5} />
                 <Blade wireframe={wireframe} />
+        <gridHelper args={[10, 20, "#2f3f66", "#1b2640"]} position={[0, -2, 0]} />
                 <OrbitControls enableDamping />
             </Canvas>
         </div>
