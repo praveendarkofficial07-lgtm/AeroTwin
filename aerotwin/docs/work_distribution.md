@@ -14,6 +14,7 @@ there were no merge conflicts to resolve.
 | 5 | Review and work distribution (this file) | EDA notebook | Frontend README and screenshot |
 
 ## Folder map
+
 | Worksheet path | Path in this repo |
 |---|---|
 | ml/physics/heat.py | physics/heat.py |
@@ -21,6 +22,7 @@ there were no merge conflicts to resolve.
 | frontend/ | dashboard/ |
 
 ## Review notes
+
 - Tests: five automated tests for the solver pass (`python -m pytest`).
 - Reproducibility: training scripts use a fixed random seed.
 - Known issue: the maximum PDE residual of the trained PINN (0.58) is larger than
