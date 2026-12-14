@@ -1,16 +1,47 @@
-# React + Vite
+# AeroTwin Dashboard
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Interactive 3D viewer for the AeroTwin turbine blade digital twin. It renders a
+procedurally generated blade and colours it by temperature. The colours are a
+placeholder field for now; later weeks replace them with PINN predictions.
 
-Currently, two official plugins are available:
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Run it
 
-## React Compiler
+Requires a recent Node.js (version 20 or newer).
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+cd dashboard
+npm install
+npm run dev
+```
 
-## Expanding the Oxlint configuration
+Open http://localhost:5173/ in your browser.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Controls
+
+- Drag with the mouse to rotate, scroll to zoom.
+- **Wireframe / Solid** toggles the mesh view.
+- **Reset view** returns the camera to its starting position.
+
+## Code layout
+
+| File | Role |
+|---|---|
+| `src/main.jsx` | App entry point |
+| `src/App.jsx` | Page layout and title |
+| `src/Blade3D.jsx` | Canvas, lights, orbit controls and the two buttons |
+| `src/Blade.jsx` | The blade mesh component |
+| `src/bladeGeometry.js` | Builds the blade geometry and temperature colour map |
+
+## How the blade is built
+
+The cross-section is a NACA 0012 airfoil. It is swept along the span, tapering
+(the chord shrinks toward the tip) and twisting, and each vertex gets a colour from a
+temperature function. `buildBladeGeometry` accepts that function as an argument, so
+PINN predictions can be plugged in without changing the rendering code.
+
+## Status and next steps
+
+- Done: blade mesh, lighting, rotation, zoom, wireframe, reset view.
+- Next: colour the mesh with real PINN output, and add a time slider to play the
+  heat propagating through the blade.
