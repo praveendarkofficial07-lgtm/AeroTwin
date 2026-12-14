@@ -88,3 +88,32 @@ browser; the fix is in its own commit rather than a rewritten history.
 Compare three network sizes (`docs/experiments.md`), test the solver against the
 exact solution (`tests/test_fd.py`), and finish the 3D viewer with lights and
 rotation (`Blade3D.jsx`).
+
+## Day 3: Network sizes, solver tests, viewer
+
+- Compared three network sizes (same seed, 5000 epochs, 20,000 test points):
+  relative L2 error 7.45% (32x3), 4.04% (64x4), 2.17% (128x4); time 33 s, 69 s, 132 s.
+- Added five tests for the finite difference solver; all pass. Error drops about 4x
+  for each doubling of grid resolution (3.3e-03, 8.4e-04, 2.1e-04).
+- Moved the canvas, lights and orbit controls into `Blade3D.jsx`.
+
+## Day 4: Sensors, evaluation, viewer controls
+
+- `data/make_sensors.py`: 20 sensors x 11 times = 220 noisy readings (noise std 1e-3).
+- `evaluate.py`: mean abs error 5.2e-03, relative L2 error 4.5%, mean PDE residual
+  2.9e-02, max PDE residual 0.58 (to investigate). Saves curves and a slice plot.
+- Added wireframe toggle and reset-view button to the viewer.
+## Day 3: Network sizes, solver tests, viewer
+
+- Compared three network sizes (same seed, 5000 epochs, 20,000 test points):
+  relative L2 error 7.45% (32x3), 4.04% (64x4), 2.17% (128x4); time 33 s, 69 s, 132 s.
+- Added five tests for the finite difference solver; all pass. Error drops about 4x
+  for each doubling of grid resolution (3.3e-03, 8.4e-04, 2.1e-04).
+- Moved the canvas, lights and orbit controls into `Blade3D.jsx`.
+
+## Day 4: Sensors, evaluation, viewer controls
+
+- `data/make_sensors.py`: 20 sensors x 11 times = 220 noisy readings (noise std 1e-3).
+- `evaluate.py`: mean abs error 5.2e-03, relative L2 error 4.5%, mean PDE residual
+  2.9e-02, max PDE residual 0.58 (to investigate). Saves curves and a slice plot.
+- Added wireframe toggle and reset-view button to the viewer.
