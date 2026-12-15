@@ -1,0 +1,37 @@
+Physics audit on 50000 fresh random points
+|residual|: mean 2.913e-02  median 1.983e-02  99th percentile 1.693e-01  max 6.077e-01
+By time:
+  0.00 to 0.20: mean 6.067e-02  max 6.077e-01  (n=9862)
+  0.20 to 0.40: mean 3.229e-02  max 1.714e-01  (n=10032)
+  0.40 to 0.60: mean 2.160e-02  max 1.129e-01  (n=10138)
+  0.60 to 0.80: mean 1.646e-02  max 7.810e-02  (n=9933)
+  0.80 to 1.00: mean 1.511e-02  max 8.512e-02  (n=10035)
+By distance to nearest face:
+  0.00 to 0.10: mean 3.271e-02  max 6.077e-01  (n=24243)
+  0.10 to 0.20: mean 2.533e-02  max 2.415e-01  (n=14903)
+  0.20 to 0.30: mean 2.550e-02  max 2.768e-01  (n=7640)
+  0.30 to 0.40: mean 2.838e-02  max 3.678e-01  (n=2809)
+  0.40 to 0.50: mean 2.831e-02  max 2.649e-01  (n=405)
+Ten worst points (x, y, z, t, |residual|):
+  0.001 0.031 0.913 0.018  6.077e-01
+  0.015 0.049 0.909 0.016  5.512e-01
+  0.003 0.108 0.928 0.013  5.103e-01
+  0.996 0.914 0.012 0.023  5.079e-01
+  0.044 0.002 0.980 0.048  5.059e-01
+  0.013 0.053 0.691 0.041  4.452e-01
+  0.936 0.991 0.022 0.024  4.338e-01
+  0.522 0.460 0.990 0.002  4.235e-01
+  0.504 0.990 0.007 0.031  4.103e-01
+  0.931 0.912 0.046 0.007  4.040e-01
+Global heat balance (mean temperature over the cube):
+  t=0.0  PINN 0.25929  exact 0.25822  relative diff +0.41%
+  t=0.1  PINN 0.19460  exact 0.19205  relative diff +1.33%
+  t=0.2  PINN 0.14673  exact 0.14283  relative diff +2.73%
+  t=0.3  PINN 0.11088  exact 0.10622  relative diff +4.39%
+  t=0.4  PINN 0.08374  exact 0.07900  relative diff +5.99%
+  t=0.5  PINN 0.06336  exact 0.05876  relative diff +7.84%
+  t=0.6  PINN 0.04819  exact 0.04370  relative diff +10.27%
+  t=0.7  PINN 0.03681  exact 0.03250  relative diff +13.28%
+  t=0.8  PINN 0.02807  exact 0.02417  relative diff +16.14%
+  t=0.9  PINN 0.02107  exact 0.01798  relative diff +17.23%
+  t=1.0  PINN 0.01521  exact 0.01337  relative diff +13.79%
