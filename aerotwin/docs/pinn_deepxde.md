@@ -10,8 +10,9 @@ points, 5000 Adam iterations, seed 0. Evaluated on 20,000 random points.
 | | DeepXDE | My PyTorch PINN |
 |---|---|---|
 | Relative L2 error | 4.11% | about 4% (docs/eval_metrics.txt) |
-| Mean abs error | 4.31e-03 | 4.41e-03 (medium net, docs/experiments.md) |
-| Max residual | 8.58e-02 | [copy from docs/audit_report.txt] |
+| Mean abs error | 4.31e-03 | 4.41e-03 (docs/experiments.md) |
+| Mean residual | 7.92e-03 | 2.91e-02 (docs/audit_report.txt) |
+| Max residual | 8.58e-02 | 6.08e-01 (docs/audit_report.txt) |
 | Training time | 95 s | 69 s |
 
 ## What I noticed
