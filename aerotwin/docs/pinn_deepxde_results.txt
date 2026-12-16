@@ -1,0 +1,6 @@
+DeepXDE, 5000 Adam iterations, 95 s
+relative L2 error : 4.11%
+mean abs error    : 4.31e-03
+mean |residual|   : 7.92e-03
+max |residual|    : 8.58e-02
+final train loss  : 3.86e-04

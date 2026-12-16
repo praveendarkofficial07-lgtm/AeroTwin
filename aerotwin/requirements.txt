@@ -9,3 +9,4 @@ pandas
 ipykernel
 pandas
 ipykernel
+deepxde
