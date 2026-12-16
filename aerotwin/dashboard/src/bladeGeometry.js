@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { applyVertexColors } from "./colorMap";
 
 export const SPAN = 4;
 export const NU = 80; // points around the airfoil
@@ -21,19 +22,10 @@ export function fakeTemperature(xc, s) {
     return Math.min(1, Math.max(0, 0.9 * (1 - s) * (1 - 0.6 * xc) + 0.1));
 }
 
-// blue -> cyan -> yellow -> red colormap
-export function heat(t) {
-    const c = new THREE.Color();
-    if (t < 0.33) c.setRGB(0, t * 3, 1);
-    else if (t < 0.66) c.setRGB((t - 0.33) * 3, 1, 1 - (t - 0.33) * 3);
-    else c.setRGB(1, 1 - (t - 0.66) * 3, 0);
-    return c;
-}
-
 // Build a tapered, twisted blade mesh with per-vertex temperature colours.
 export function buildBladeGeometry(temperatureFn = fakeTemperature) {
     const positions = [];
-    const colors = [];
+    const values = [];
     const indices = [];
 
     for (let j = 0; j <= NV; j++) {
@@ -49,8 +41,7 @@ export function buildBladeGeometry(temperatureFn = fakeTemperature) {
             const x = px * Math.cos(twist) - py * Math.sin(twist);
             const y = px * Math.sin(twist) + py * Math.cos(twist);
             positions.push(x, s * SPAN - SPAN / 2, y);
-            const c = heat(temperatureFn(xc, s));
-            colors.push(c.r, c.g, c.b);
+            values.push(temperatureFn(xc, s));
         }
     }
 
@@ -66,7 +57,7 @@ export function buildBladeGeometry(temperatureFn = fakeTemperature) {
 
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    applyVertexColors(g, values);
     g.setIndex(indices);
     g.computeVertexNormals();
     return g;
