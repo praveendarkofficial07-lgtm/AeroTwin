@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { applyVertexColors } from "./colorMap";
+import { applyVertexColors } from "./colorMap.js";
 
 export const SPAN = 4;
 export const NU = 80; // points around the airfoil
