@@ -42,6 +42,21 @@ The cross-section is a NACA 0012 airfoil. It is swept along the span, tapering
 temperature function. `buildBladeGeometry` accepts that function as an argument, so
 PINN predictions can be plugged in without changing the rendering code.
 
+## Mesh export
+
+`public/mesh_vertices.json` holds the blade vertices scaled to the unit cube, for the
+PINN. Regenerate it with `npm run export-mesh`.
+
+- Vertex count: 4080 (51 rows along the span x 80 points per row).
+- Order: row by row, `index = row * 80 + point`, the same order as the mesh in `src/bladeGeometry.js`.
+- Scaling: `scaled = (original - offset) * factor`. One factor is used on all three axes so the blade shape is not distorted.
+- Scale factor: 0.25
+- Offset (x, y, z): -0.3600, -2.0000, -0.1397
+- Original extent (x, y, z): 1.2000, 4.0000, 0.4561
+- Scaled extent (x, y, z): 0.3000, 1.0000, 0.1140
+- Axes: x is the chord direction, y is the span (blade axis), z is the thickness.
+- The blade fills the cube fully along the span (y) and only part of it in x and z.
+
 ## Status and next steps
 
 - Done: blade mesh, lighting, rotation, zoom, wireframe, reset view.
