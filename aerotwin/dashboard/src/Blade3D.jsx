@@ -14,7 +14,7 @@ const buttonStyle = {
     fontSize: 14,
 };
 
-export default function Blade3D() {
+export default function Blade3D({ values = null, min = 0, max = 1 }) {
     const [wireframe, setWireframe] = useState(false);
     const [viewKey, setViewKey] = useState(0);
 
@@ -41,7 +41,7 @@ export default function Blade3D() {
                 <ambientLight intensity={0.5} />
                 <directionalLight position={[5, 5, 5]} intensity={1.2} />
                 <directionalLight position={[-5, -2, -3]} intensity={0.5} />
-                <Blade wireframe={wireframe} />
+                <Blade wireframe={wireframe} values={values} min={min} max={max} />
         <gridHelper args={[10, 20, "#2f3f66", "#1b2640"]} position={[0, -2, 0]} />
                 <OrbitControls enableDamping />
             </Canvas>
