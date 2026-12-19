@@ -3,8 +3,9 @@ import Blade3D from "./Blade3D";
 import Legend from "./Legend";
 import usePredictions from "./usePredictions";
 
-// Day 5 switches this to "/predictions.json" once the real predictions exist.
-const PREDICTIONS_URL = "/predictions_demo.json";
+// The real predictions come from export_predictions.py. predictions_demo.json is a fake
+// field for trying the viewer without a trained model.
+const PREDICTIONS_URL = "/predictions.json";
 
 const bannerStyle = {
   position: "absolute",
@@ -51,7 +52,7 @@ export default function App() {
       >
         <h2 style={{ margin: 0 }}>AeroTwin</h2>
         <small>
-          Turbine blade digital twin {data ? "(demo predictions)" : "(placeholder thermal field)"}
+          Turbine blade digital twin {data ? "(PINN predictions)" : "(placeholder thermal field)"}
         </small>
       </div>
       <div style={{ ...bannerStyle, background: BANNER_COLOURS[status] }}>{message}</div>

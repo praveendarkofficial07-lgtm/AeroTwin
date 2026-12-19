@@ -16,5 +16,4 @@ points, 5000 Adam iterations, seed 0. Evaluated on 20,000 random points.
 | Training time | 95 s | 69 s |
 
 ## What I noticed
-[2 to 3 sentences in your own words: which is closer to the exact solution,
-and which was shorter to write.]
+DeepXDE is slightly closer to the exact solution: its mean absolute error is 4.31e-03 versus 4.41e-03 for my PyTorch PINN, and its PDE residuals are much lower (mean 7.92e-03 vs 2.91e-02, max 8.58e-02 vs 6.08e-01). However, my PyTorch PINN trained faster (69 s vs 95 s) and gave me more direct control over the training loop, whereas DeepXDE required less boilerplate code to set up the problem.
