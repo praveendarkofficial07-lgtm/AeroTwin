@@ -57,8 +57,27 @@ PINN. Regenerate it with `npm run export-mesh`.
 - Axes: x is the chord direction, y is the span (blade axis), z is the thickness.
 - The blade fills the cube fully along the span (y) and only part of it in x and z.
 
+## Predictions
+
+The viewer loads `public/predictions.json` and colours the blade with it. Use the Time
+dropdown to step through the 11 time steps (t = 0.0 to 1.0).
+
+- Regenerate it from the project folder with `python export_predictions.py`. It evaluates
+  the trained PINN (`models/pinn_3d.pt`) at every vertex of `public/mesh_vertices.json`.
+- Format: `times` (11 values), `vertex_count` (4080) and `values[time][vertex]`, with the
+  vertices in the same order as `mesh_vertices.json`.
+- The colour scale runs from the smallest to the largest value over all times, so the
+  blade really does cool as t grows. The legend shows that range.
+- The PINN solves a heat problem on the unit cube with zero temperature on every face,
+  so the blade is hottest around mid-span and cold at the root and tip. A blade-specific
+  problem is planned for Week 3. Small negative values are model error.
+- `public/predictions_demo.json` is a made-up field for trying the viewer without a model.
+
+![PINN heatmap on the blade](../docs/heatmap_real.png)
+
 ## Status and next steps
 
-- Done: blade mesh, lighting, rotation, zoom, wireframe, reset view.
-- Next: colour the mesh with real PINN output, and add a time slider to play the
-  heat propagating through the blade.
+- Done: blade mesh, lighting, rotation, zoom, wireframe, reset view, colour legend,
+  time selector, and the real PINN heatmap.
+- Next: a time slider that plays the heat through the blade, and predictions from a
+  blade-specific problem.
