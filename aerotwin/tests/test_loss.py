@@ -35,7 +35,7 @@ def test_exact_solution_gives_near_zero_loss():
 def test_random_network_gives_large_loss():
     pts_f, pts_i, pts_b = make_points()
     torch.manual_seed(1)
-    model = PINN(in_dim=DIM + 1)
+    model = PINN(in_dim=DIM + 1).to(pts_f.device)
     total, terms = total_loss(model, pts_f, pts_i, pts_b, ALPHA)
     assert total.item() > 1e-2
     assert terms["ic"].item() > 1e-2
@@ -57,7 +57,7 @@ def test_wrong_answer_is_penalised_by_every_term():
 def test_weights_scale_the_terms():
     pts_f, pts_i, pts_b = make_points()
     torch.manual_seed(1)
-    model = PINN(in_dim=DIM + 1)
+    model = PINN(in_dim=DIM + 1).to(pts_f.device)
     base, terms = total_loss(model, pts_f, pts_i, pts_b, ALPHA, w_pde=1.0, w_ic=10.0, w_bc=10.0)
     doubled, _ = total_loss(model, pts_f, pts_i, pts_b, ALPHA, w_pde=1.0, w_ic=20.0, w_bc=10.0)
     assert abs((doubled - base).item() - 10.0 * terms["ic"].item()) < 1e-5
@@ -68,7 +68,7 @@ def test_weights_scale_the_terms():
 def test_loss_is_differentiable():
     pts_f, pts_i, pts_b = make_points()
     torch.manual_seed(1)
-    model = PINN(in_dim=DIM + 1)
+    model = PINN(in_dim=DIM + 1).to(pts_f.device)
     total, _ = total_loss(model, pts_f, pts_i, pts_b, ALPHA)
     total.backward()
     assert all(p.grad is not None for p in model.parameters())
