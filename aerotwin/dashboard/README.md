@@ -63,7 +63,7 @@ The viewer loads `public/predictions.json` and colours the blade with it. Use th
 dropdown to step through the 11 time steps (t = 0.0 to 1.0).
 
 - Regenerate it from the project folder with `python export_predictions.py`. It evaluates
-  the trained PINN (`models/pinn_3d.pt`) at every vertex of `public/mesh_vertices.json`.
+  the trained PINN (`outputs/pinn.pt`) at every vertex of `public/mesh_vertices.json`.
 - Format: `times` (11 values), `vertex_count` (4080) and `values[time][vertex]`, with the
   vertices in the same order as `mesh_vertices.json`.
 - The colour scale runs from the smallest to the largest value over all times, so the

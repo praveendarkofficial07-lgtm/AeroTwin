@@ -11,7 +11,7 @@ import sys
 
 import torch
 
-from models.pinn import PINN
+from physics.compare import load_model
 from physics.heat import exact_solution
 
 DIM = 3
@@ -30,15 +30,13 @@ device = (
 
 
 def main():
-    model_path = sys.argv[1] if len(sys.argv) > 1 else f"models/pinn_{DIM}d.pt"
+    model_path = sys.argv[1] if len(sys.argv) > 1 else "outputs/pinn.pt"
     mesh = json.load(open(MESH_PATH))
     verts = torch.tensor(mesh["vertices"], dtype=torch.float32, device=device)
     if len(verts) != mesh["vertex_count"]:
         raise SystemExit(f"mesh has {len(verts)} vertices, file says {mesh['vertex_count']}")
 
-    model = PINN(in_dim=DIM + 1).to(device)
-    model.load_state_dict(torch.load(model_path, map_location=device))
-    model.eval()
+    model = load_model(model_path)
 
     values = []
     abs_err_sum = 0.0
