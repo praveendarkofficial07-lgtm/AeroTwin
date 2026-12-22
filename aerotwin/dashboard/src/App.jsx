@@ -57,30 +57,51 @@ export default function App() {
       </div>
       <div style={{ ...bannerStyle, background: BANNER_COLOURS[status] }}>{message}</div>
       {data && (
-        <label
+        <div
           style={{
             position: "absolute",
             right: 20,
             bottom: 24,
             zIndex: 2,
+            display: "flex",
+            alignItems: "center",
+            gap: 10,
+            padding: "8px 12px",
+            borderRadius: 6,
+            background: "rgba(15, 20, 28, 0.85)",
+            border: "1px solid rgba(255, 255, 255, 0.14)",
             color: "#fff",
             fontFamily: "sans-serif",
             fontSize: 13,
           }}
         >
-          Time{" "}
-          <select
+          <label htmlFor="time-slider" style={{ opacity: 0.75 }}>
+            Time
+          </label>
+          <input
+            id="time-slider"
+            type="range"
+            min={0}
+            max={data.times.length - 1}
+            step={1}
             value={timeIndex}
             onChange={(e) => setTimeIndex(Number(e.target.value))}
-            style={{ padding: "4px 8px", fontSize: 13 }}
+            style={{
+              width: 140,
+              accentColor: "#fff",
+              cursor: "pointer",
+            }}
+          />
+          <span
+            style={{
+              minWidth: 50,
+              textAlign: "right",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
-            {data.times.map((t, i) => (
-              <option key={i} value={i}>
-                t = {Number(t).toFixed(1)}
-              </option>
-            ))}
-          </select>
-        </label>
+            t = {Number(data.times[timeIndex]).toFixed(1)}
+          </span>
+        </div>
       )}
       <Legend
         min={data ? data.min : 0}
