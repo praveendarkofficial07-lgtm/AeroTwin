@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Canvas } from "@react-three/fiber";
 import { OrbitControls } from "@react-three/drei";
 import Blade from "./Blade";
+import SensorMarkers from "./components/SensorMarkers";
 
 const buttonStyle = {
     padding: "8px 14px",
@@ -14,7 +15,20 @@ const buttonStyle = {
     fontSize: 14,
 };
 
-export default function Blade3D({ values = null, min = 0, max = 1 }) {
+// 20 deterministic sensor positions inside the blade bounding volume
+const DEFAULT_SENSORS = Array.from({ length: 20 }, (_, i) => {
+    const t = i / 19;
+    return {
+        id: `S${String(i + 1).padStart(2, "0")}`,
+        xyz: [
+            0.3 + 0.4 * ((i * 7) % 10) / 9,
+            0.1 + 0.8 * t,
+            0.3 + 0.4 * ((i * 3) % 10) / 9,
+        ],
+    };
+});
+
+export default function Blade3D({ values = null, min = 0, max = 1, showSensors = true, sensors = DEFAULT_SENSORS }) {
     const [wireframe, setWireframe] = useState(false);
     const [viewKey, setViewKey] = useState(0);
 
@@ -42,7 +56,8 @@ export default function Blade3D({ values = null, min = 0, max = 1 }) {
                 <directionalLight position={[5, 5, 5]} intensity={1.2} />
                 <directionalLight position={[-5, -2, -3]} intensity={0.5} />
                 <Blade wireframe={wireframe} values={values} min={min} max={max} />
-        <gridHelper args={[10, 20, "#2f3f66", "#1b2640"]} position={[0, -2, 0]} />
+                <SensorMarkers sensors={sensors} visible={showSensors} scale={3} />
+                <gridHelper args={[10, 20, "#2f3f66", "#1b2640"]} position={[0, -2, 0]} />
                 <OrbitControls enableDamping />
             </Canvas>
         </div>
