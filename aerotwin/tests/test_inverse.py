@@ -22,9 +22,11 @@ def test_recovers_alpha_clean_data(init_alpha):
         pts,
         temps,
         init_alpha=init_alpha,
-        steps=3000,
+        steps=4000,
         lr_net=1e-3,
-        lr_alpha=5e-3,
+        lr_alpha=3e-3,
+        w_pde=5.0,
+        w_data=50.0,
         log_every=1000,
     )
     recovered = model.alpha.item()
