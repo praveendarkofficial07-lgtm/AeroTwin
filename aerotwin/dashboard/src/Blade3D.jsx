@@ -15,15 +15,17 @@ const buttonStyle = {
     fontSize: 14,
 };
 
-// 20 deterministic sensor positions inside the blade bounding volume
+// 20 deterministic sensor positions along the blade spine (tapered bottom to top)
 const DEFAULT_SENSORS = Array.from({ length: 20 }, (_, i) => {
-    const t = i / 19;
+    const t = i / 19; // 0 = base, 1 = tip
+    const halfWidth = 0.08 * (1 - 0.5 * t);
+    const xOffset = (i % 2 === 0 ? -1 : 1) * halfWidth * 0.5;
     return {
         id: `S${String(i + 1).padStart(2, "0")}`,
         xyz: [
-            0.3 + 0.4 * ((i * 7) % 10) / 9,
-            0.1 + 0.8 * t,
-            0.3 + 0.4 * ((i * 3) % 10) / 9,
+            0.5 + xOffset,
+            0.08 + 0.84 * t,
+            0.5,
         ],
     };
 });
