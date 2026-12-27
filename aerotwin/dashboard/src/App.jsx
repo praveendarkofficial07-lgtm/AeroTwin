@@ -27,9 +27,21 @@ const BANNER_COLOURS = {
   ready: "#1f5a3a",
 };
 
+const controlBtnStyle = {
+  padding: "4px 10px",
+  borderRadius: 4,
+  border: "1px solid rgba(255, 255, 255, 0.25)",
+  background: "rgba(255, 255, 255, 0.08)",
+  color: "#fff",
+  fontFamily: "sans-serif",
+  fontSize: 12,
+  cursor: "pointer",
+};
+
 export default function App() {
   const { status, data, error } = usePredictions(PREDICTIONS_URL);
   const [timeIndex, setTimeIndex] = useState(0);
+  const [showSensors, setShowSensors] = useState(true);
 
   let message = "Loading predictions...";
   if (status === "error") {
@@ -75,6 +87,13 @@ export default function App() {
             fontSize: 13,
           }}
         >
+          <button
+            type="button"
+            onClick={() => setShowSensors((prev) => !prev)}
+            style={controlBtnStyle}
+          >
+            {showSensors ? "Hide Sensors" : "Show Sensors"}
+          </button>
           <label htmlFor="time-slider" style={{ opacity: 0.75 }}>
             Time
           </label>
@@ -112,6 +131,7 @@ export default function App() {
         values={data ? data.values[timeIndex] : null}
         min={data ? data.min : 0}
         max={data ? data.max : 1}
+        showSensors={showSensors}
       />
     </div>
   );
