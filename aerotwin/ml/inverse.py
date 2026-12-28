@@ -132,3 +132,104 @@ if __name__ == "__main__":
         final_a = hist[-1][1]
         rel_err = abs(final_a - TRUE_ALPHA) / TRUE_ALPHA
         print(f"Recovered alpha={final_a:.5f} (rel err={rel_err:.2%})")
+
+
+def run_on_sensor_data(
+    npz_path: str = "data/inverse_alpha0p05_noise0.npz",
+    train_frac: float = 0.75,
+    inits=(0.02, 0.2),
+    steps: int = 4000,
+    lr_net: float = 1e-3,
+    lr_alpha: float = 3e-3,
+    w_pde: float = 5.0,
+    w_data: float = 50.0,
+    report_path: str = "docs/inverse_results.md",
+):
+    """Run inverse training on sensor data split by sensor ID and write a report."""
+    import os
+    import numpy as np
+
+    # Prefer repo's load_sensors() / split_by_sensor() if available
+    try:
+        from data.sensors import load_sensors, split_by_sensor  # type: ignore
+
+        sensors = load_sensors()
+        train_s, test_s = split_by_sensor(sensors, train_frac=train_frac)
+        tr_pts = torch.tensor(train_s["pts"], dtype=torch.float32)
+        tr_temps = torch.tensor(train_s["temps"], dtype=torch.float32).view(-1, 1)
+        te_pts = torch.tensor(test_s["pts"], dtype=torch.float32)
+        te_temps = torch.tensor(test_s["temps"], dtype=torch.float32).view(-1, 1)
+        true_alpha = float(sensors.get("true_alpha", 0.05))
+        source_label = "load_sensors() + split_by_sensor()"
+    except Exception:
+        d = np.load(npz_path)
+        pts_all = d["pts"]  # (n_sensors * n_times, 4)
+        temps_all = d["temps"].reshape(-1, 1)
+        true_alpha = float(d["true_alpha"])
+        n_sensors = d["xyz"].shape[0]
+        n_times = d["times"].shape[0]
+        n_train = max(1, int(round(n_sensors * train_frac)))
+
+        pts_3d = pts_all.reshape(n_sensors, n_times, 4)
+        temps_3d = temps_all.reshape(n_sensors, n_times, 1)
+
+        tr_pts = torch.tensor(pts_3d[:n_train].reshape(-1, 4), dtype=torch.float32)
+        tr_temps = torch.tensor(temps_3d[:n_train].reshape(-1, 1), dtype=torch.float32)
+        te_pts = torch.tensor(pts_3d[n_train:].reshape(-1, 4), dtype=torch.float32)
+        te_temps = torch.tensor(temps_3d[n_train:].reshape(-1, 1), dtype=torch.float32)
+        source_label = f"`{npz_path}` (train={n_train} sensors, held-out={n_sensors - n_train} sensors)"
+
+    rows = []
+    histories = {}
+    for init_a in inits:
+        print(f"\n=== Sensor-data inverse run: init_alpha={init_a} ===")
+        model, hist = train_inverse(
+            tr_pts,
+            tr_temps,
+            init_alpha=init_a,
+            steps=steps,
+            lr_net=lr_net,
+            lr_alpha=lr_alpha,
+            w_pde=w_pde,
+            w_data=w_data,
+            log_every=1000,
+        )
+        with torch.no_grad():
+            pred_te = model(te_pts.to(device)).cpu()
+            heldout_mae = float(torch.mean(torch.abs(pred_te - te_temps)).item())
+            heldout_rel = float((torch.norm(pred_te - te_temps) / torch.norm(te_temps)).item())
+        final_a = hist[-1][1]
+        alpha_err = abs(final_a - true_alpha) / true_alpha
+        rows.append((init_a, final_a, alpha_err, heldout_mae, heldout_rel))
+        histories[init_a] = hist
+
+    os.makedirs(os.path.dirname(report_path) or ".", exist_ok=True)
+    lines = [
+        "# Inverse Problem Results (Sensor Data)",
+        "",
+        f"Data source: {source_label}",
+        f"True alpha: `{true_alpha}` | Steps: `{steps}` | `lr_net={lr_net}`, `lr_alpha={lr_alpha}`, `w_pde={w_pde}`, `w_data={w_data}`",
+        "",
+        "## Summary",
+        "",
+        "| Init alpha | Recovered alpha | Alpha rel. error | Held-out MAE | Held-out rel. L2 |",
+        "| :---: | :---: | :---: | :---: | :---: |",
+    ]
+    for init_a, final_a, alpha_err, mae, rel in rows:
+        lines.append(f"| {init_a:.2f} | {final_a:.5f} | {alpha_err:.2%} | {mae:.4e} | {rel:.2%} |")
+
+    lines.append("")
+    lines.append("## Alpha vs. Training Step")
+    lines.append("")
+    for init_a, hist in histories.items():
+        lines.append(f"### Start: `init_alpha = {init_a}`")
+        lines.append("| Step | Alpha |")
+        lines.append("| :---: | :---: |")
+        for step, a_val in hist:
+            lines.append(f"| {step} | {a_val:.5f} |")
+        lines.append("")
+
+    with open(report_path, "w") as f:
+        f.write("\n".join(lines))
+    print(f"\nWrote {report_path}")
+    return rows, histories
