@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Blade3D from "./Blade3D";
 import Legend from "./Legend";
 import usePredictions from "./usePredictions";
@@ -38,10 +38,29 @@ const controlBtnStyle = {
   cursor: "pointer",
 };
 
+const selectStyle = {
+  ...controlBtnStyle,
+  background: "rgba(15, 20, 28, 0.95)",
+};
+
 export default function App() {
   const { status, data, error } = usePredictions(PREDICTIONS_URL);
   const [timeIndex, setTimeIndex] = useState(0);
   const [showSensors, setShowSensors] = useState(true);
+  const [isPlaying, setIsPlaying] = useState(false);
+  const [speed, setSpeed] = useState(1);
+
+  const numSteps = data ? data.times.length : 0;
+
+  useEffect(() => {
+    if (!isPlaying || numSteps <= 1) return;
+    // 10-second window across 11 time positions at 1x speed -> 1000 ms per step
+    const intervalMs = Math.max(120, Math.round(1000 / speed));
+    const timer = setInterval(() => {
+      setTimeIndex((prev) => (prev + 1) % numSteps);
+    }, intervalMs);
+    return () => clearInterval(timer);
+  }, [isPlaying, speed, numSteps]);
 
   let message = "Loading predictions...";
   if (status === "error") {
@@ -94,6 +113,23 @@ export default function App() {
           >
             {showSensors ? "Hide Sensors" : "Show Sensors"}
           </button>
+          <button
+            type="button"
+            onClick={() => setIsPlaying((prev) => !prev)}
+            style={controlBtnStyle}
+          >
+            {isPlaying ? "Pause" : "Play"}
+          </button>
+          <select
+            aria-label="Playback speed"
+            value={speed}
+            onChange={(e) => setSpeed(Number(e.target.value))}
+            style={selectStyle}
+          >
+            <option value={0.5}>0.5x</option>
+            <option value={1}>1x</option>
+            <option value={2}>2x</option>
+          </select>
           <label htmlFor="time-slider" style={{ opacity: 0.75 }}>
             Time
           </label>
@@ -104,7 +140,10 @@ export default function App() {
             max={data.times.length - 1}
             step={1}
             value={timeIndex}
-            onChange={(e) => setTimeIndex(Number(e.target.value))}
+            onChange={(e) => {
+              setIsPlaying(false);
+              setTimeIndex(Number(e.target.value));
+            }}
             style={{
               width: 140,
               accentColor: "#fff",
