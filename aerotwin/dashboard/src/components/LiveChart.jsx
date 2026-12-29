@@ -2,8 +2,8 @@ import { useMemo } from "react";
 
 const panelStyle = {
   position: "absolute",
-  left: 72,
-  bottom: 76,
+  left: 124,
+  bottom: 80,
   zIndex: 3,
   width: 340,
   padding: "12px 14px",
