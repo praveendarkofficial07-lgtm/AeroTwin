@@ -2,16 +2,18 @@ import { useEffect, useState } from "react";
 
 const panelStyle = {
   position: "absolute",
-  top: 76,
+  top: 84,
   left: 20,
-  zIndex: 2,
+  zIndex: 3,
   width: 240,
-  padding: "10px 12px",
-  borderRadius: 8,
-  background: "rgba(15, 20, 28, 0.88)",
+  padding: "12px 14px",
+  borderRadius: 14,
+  background: "rgba(10, 12, 16, 0.90)",
   border: "1px solid rgba(255, 255, 255, 0.14)",
+  backdropFilter: "blur(10px)",
+  boxShadow: "0 12px 32px rgba(0, 0, 0, 0.45)",
   color: "#fff",
-  fontFamily: "sans-serif",
+  fontFamily: "system-ui, -apple-system, sans-serif",
   fontSize: 12,
 };
 
@@ -45,7 +47,7 @@ export default function AlphaPanel({ url = "/inverse_result.json" }) {
       <div style={panelStyle}>
         <div style={{ fontWeight: 600, marginBottom: 4 }}>Recovered alpha</div>
         <div style={{ opacity: 0.75 }}>
-          <code>inverse_result.json</code> not found in <code>public/</code>. Export it to view convergence.
+          <code>inverse_result.json</code> not found in <code>public/</code>.
         </div>
       </div>
     );
@@ -93,7 +95,7 @@ export default function AlphaPanel({ url = "/inverse_result.json" }) {
         <span>{(relErr * 100).toFixed(2)}%</span>
       </div>
       {history.length > 1 && (
-        <svg width={width} height={height} style={{ display: "block", background: "rgba(255,255,255,0.04)", borderRadius: 4 }}>
+        <svg width={width} height={height} style={{ display: "block", background: "rgba(255,255,255,0.04)", borderRadius: 6 }}>
           <line x1={0} y1={trueY} x2={width} y2={trueY} stroke="#22c55e" strokeDasharray="4 3" strokeWidth={1} />
           <polyline fill="none" stroke="#38bdf8" strokeWidth={2} points={points} />
         </svg>

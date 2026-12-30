@@ -233,3 +233,52 @@ def run_on_sensor_data(
         f.write("\n".join(lines))
     print(f"\nWrote {report_path}")
     return rows, histories
+
+
+def export_inverse_json(
+    npz_path: str = "data/inverse_alpha0p05_noise0.npz",
+    out_path: str = "dashboard/public/inverse_result.json",
+    init_alpha: float = 0.02,
+    steps: int = 4000,
+    lr_net: float = 1e-3,
+    lr_alpha: float = 3e-3,
+    w_pde: float = 5.0,
+    w_data: float = 50.0,
+):
+    """Train the inverse PINN and export alpha convergence history to JSON for the dashboard."""
+    import json
+    import os
+    import numpy as np
+
+    d = np.load(npz_path)
+    pts = torch.tensor(d["pts"], dtype=torch.float32)
+    temps = torch.tensor(d["temps"].reshape(-1, 1), dtype=torch.float32)
+    true_alpha = float(d["true_alpha"])
+
+    model, hist = train_inverse(
+        pts,
+        temps,
+        init_alpha=init_alpha,
+        steps=steps,
+        lr_net=lr_net,
+        lr_alpha=lr_alpha,
+        w_pde=w_pde,
+        w_data=w_data,
+        log_every=500,
+    )
+    final_alpha = float(model.alpha.item())
+    payload = {
+        "source": npz_path,
+        "alpha_true": round(true_alpha, 6),
+        "alpha_final": round(final_alpha, 6),
+        "init_alpha": init_alpha,
+        "rel_error_pct": round(abs(final_alpha - true_alpha) / true_alpha * 100.0, 2),
+        "steps": steps,
+        "history": [[int(s), round(float(a), 6)] for s, a in hist],
+    }
+
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
+    with open(out_path, "w") as f:
+        json.dump(payload, f, indent=2)
+    print(f"Exported {out_path} | true={true_alpha:.5f} | final={final_alpha:.5f} | err={payload['rel_error_pct']}%")
+    return payload
