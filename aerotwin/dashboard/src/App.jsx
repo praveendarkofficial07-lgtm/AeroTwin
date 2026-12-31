@@ -3,6 +3,7 @@ import Blade3D from "./Blade3D";
 import Legend from "./Legend";
 import LiveChart from "./components/LiveChart";
 import AlphaPanel from "./components/AlphaPanel";
+import SensorInspector from "./components/SensorInspector";
 import usePredictions from "./usePredictions";
 
 const PREDICTIONS_URL = "/predictions.json";
@@ -40,6 +41,7 @@ export default function App() {
   const [showSensors, setShowSensors] = useState(true);
   const [showChart, setShowChart] = useState(false);
   const [showAlpha, setShowAlpha] = useState(false);
+  const [showInspector, setShowInspector] = useState(false);
   const [isPlaying, setIsPlaying] = useState(false);
   const [speed, setSpeed] = useState(1);
 
@@ -133,6 +135,7 @@ export default function App() {
 
       {/* Optional Panels */}
       {showAlpha && <AlphaPanel />}
+      {showInspector && <SensorInspector onClose={() => setShowInspector(false)} />}
       {showChart && data && (
         <LiveChart data={data} timeIndex={timeIndex} onClose={() => setShowChart(false)} />
       )}
@@ -163,6 +166,9 @@ export default function App() {
           </button>
           <button type="button" onClick={() => setShowAlpha((v) => !v)} style={pillBtnStyle(showAlpha)}>
             Alpha Solver
+          </button>
+          <button type="button" onClick={() => setShowInspector((v) => !v)} style={pillBtnStyle(showInspector)}>
+            Sensors Info
           </button>
           <button type="button" onClick={() => setShowSensors((v) => !v)} style={pillBtnStyle(showSensors)}>
             {showSensors ? "Sensors On" : "Sensors Off"}
@@ -196,7 +202,7 @@ export default function App() {
               setIsPlaying(false);
               setTimeIndex(Number(e.target.value));
             }}
-            style={{ width: 130, accentColor: "#fff", cursor: "pointer" }}
+            style={{ width: 120, accentColor: "#fff", cursor: "pointer" }}
           />
           <span style={{ minWidth: 46, textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
             t = {Number(data.times[timeIndex]).toFixed(1)}
