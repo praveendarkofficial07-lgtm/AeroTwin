@@ -1,0 +1,23 @@
+{
+  "alpha": 0.1,
+  "results": [
+    {
+      "grid": 9,
+      "points": 729,
+      "steps": 50,
+      "time_s": 0.00038
+    },
+    {
+      "grid": 17,
+      "points": 4913,
+      "steps": 50,
+      "time_s": 0.00089
+    },
+    {
+      "grid": 33,
+      "points": 35937,
+      "steps": 50,
+      "time_s": 0.00498
+    }
+  ]
+}
